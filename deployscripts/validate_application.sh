@@ -3,5 +3,4 @@ set -xeuo pipefail
 
 # if either check returns a non-zero exit code, return exit code 1 to
 # ensure CodeDeploy recognises the validation failed
-systemctl is-active --quiet every_election_db_replication || exit 1
-systemctl is-active --quiet every_election_gunicorn.socket || exit 1
+systemctl is-active --quiet gunicorn_every_election.socket || exit 1
