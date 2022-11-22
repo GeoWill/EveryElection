@@ -85,34 +85,6 @@ class EECodeDeployment(Stack):
             self, "CodeDeployApplicationID", application_name="EECodeDeploy"
         )
 
-        deployment_group = codedeploy.ServerDeploymentGroup(
-            self,
-            "EEDeploymentGroup",
-            application=application,
-            deployment_group_name="EEDeploymentGroup",
-            auto_scaling_groups=[asg],
-            # adds EC2 instances matching tags
-            # ec2_instance_tags=codedeploy.InstanceTagSet(
-            #     {
-            #         # any instance with tags satisfying
-            #         # key1=v1 or key1=v2 or key2 (any value) or value v3 (any key)
-            #         # will match this group
-            #         "key1": ["v1", "v2"],
-            #         "key2": [],
-            #         "": ["v3"],
-            #     }
-            # ),
-            # ignore_poll_alarms_failure=False,
-            # auto-rollback configuration
-            # auto_rollback=codedeploy.AutoRollbackConfig(
-            #     failed_deployment=True,
-            #     default: true
-            # stopped_deployment=True,
-            # default: false
-            # deployment_in_alarm=True,
-            # ),
-        )
-
     def create_launch_template(
         self, ami: ec2.IMachineImage, security_group: ec2.SecurityGroup, role: iam.Role
     ) -> ec2.LaunchTemplate:
