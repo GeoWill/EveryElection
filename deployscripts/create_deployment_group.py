@@ -5,7 +5,7 @@ import time
 
 session = boto3.Session()
 
-# hardcoded to name in wdiv_stack.py
+# hardcoded to name in cdk/code_deploy.py
 TARGET_GROUP_NAME = "ee-alb-tg"
 
 
@@ -16,8 +16,8 @@ def check_deployment_group():
     """
     client = session.client("codedeploy")
     return client.get_deployment_group(
-        applicationName="WDIVCodeDeploy",
-        deploymentGroupName="WDIVDefaultDeploymentGroup",
+        applicationName="EECodeDeploy",
+        deploymentGroupName="EEDefaultDeploymentGroup",
     )
 
 
