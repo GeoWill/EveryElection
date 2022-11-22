@@ -14,7 +14,7 @@ from cdk_imagebuilder.stacks.code_deploy_policies import (
     EE_CODE_DEPLOY_LAUNCH_TEMPLATE_POLICY,
 )
 
-EE_IMAGE = "ami-056da265fafe0062a"
+EE_IMAGE = "ami-07f241317e951630b"
 
 
 class EECodeDeployment(Stack):
@@ -91,9 +91,7 @@ class EECodeDeployment(Stack):
             application=application,
             deployment_group_name="EEDeploymentGroup",
             auto_scaling_groups=[asg],
-            # adds User Data that installs the CodeDeploy agent on your auto-scaling groups hosts
-            # default: true
-            install_agent=True,
+
             # adds EC2 instances matching tags
             # ec2_instance_tags=codedeploy.InstanceTagSet(
             #     {
@@ -105,7 +103,6 @@ class EECodeDeployment(Stack):
             #         "": ["v3"],
             #     }
             # ),
-            # adds on-premise instances matching tags
             # ignore_poll_alarms_failure=False,
             # auto-rollback configuration
             # auto_rollback=codedeploy.AutoRollbackConfig(
